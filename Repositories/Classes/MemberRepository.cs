@@ -49,5 +49,15 @@ namespace GYMSystem_Part05.Repositories.Classes
         {
             return await gymDBContext.Members.AnyAsync(exp, ct);
         }
+
+        public async Task<Member?> GetFirstOrDefault(Expression<Func<Member, bool>> exp, CancellationToken ct = default)
+        {
+            return await gymDBContext.Members.FirstOrDefaultAsync(exp, ct);
+        }
+
+        public async Task<int> UpdateAsync(CancellationToken ct = default)
+        {
+            return await SaveAsync(ct);
+        }
     }
 }

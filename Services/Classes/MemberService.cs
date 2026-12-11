@@ -59,5 +59,34 @@ namespace GYMSystem_Part05.Services.Classes
 
             return await _memberRepository.AddAsync(member, ct) > 0;
         }
+
+        public async Task<EditMemberViewModel> GetMemberToUpdateAsync(int Id, CancellationToken ct = default)
+        {
+            var member = await _memberRepository.GetFirstOrDefault(exp => exp.Id == Id, ct);
+
+            if (member == null)
+                return null;
+
+            var memberVM = _mapper.Map<EditMemberViewModel>(member);
+
+            return memberVM;
+        }
+
+        public async Task<bool> UpdateMemberAsync(int Id, EditMemberViewModel model, CancellationToken ct = default)
+        {
+            var member = await _memberRepository.GetFirstOrDefault(exp => exp.Id == Id, ct);
+
+            if (member == null)
+                return false;
+
+            var isEmailPhoneTaken = await _memberRepository.CheckEmailPhoneAsyncAsync(m => (m.Email == model.Email && m.Phone == model.Phone) && m.Id != Id, ct);
+
+            if (isEmailPhoneTaken)
+                return false;
+
+            _mapper.Map(model, member);
+
+            return await _memberRepository.UpdateAsync(ct) > 0;
+        }
     }
 }

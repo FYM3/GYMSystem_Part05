@@ -25,6 +25,26 @@ namespace GYMSystem_Part05.Profiles
                     Street = S.Street,
                     City = S.City
                 }));
+
+            CreateMap<Member, EditMemberViewModel>()
+                .ForMember(D => D.BuildingNumber, opt => opt.MapFrom(S => S.Address.BuildingNumber))
+                .ForMember(D => D.City, opt => opt.MapFrom(S => S.Address.City))
+                .ForMember(D => D.Street, opt => opt.MapFrom(S => S.Address.Street));
+
+
+            CreateMap<EditMemberViewModel, Member>()
+                .ForMember(N => N.Name, opt => opt.Ignore())
+                .AfterMap((src, dest) =>
+                {
+                    dest.Address = new Entites.Address
+                    {
+                        BuildingNumber = src.BuildingNumber,
+                        Street = src.Street,
+                        City = src.City
+                    };
+
+                    dest.UpdatedAt = DateTime.Now;
+                });
         }
     }
 }

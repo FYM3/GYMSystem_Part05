@@ -1,6 +1,7 @@
 ﻿using GYMSystem_Part05.Services.Interfaces;
 using GYMSystem_Part05.ViewModels.Member;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
 
 namespace GYMSystem_Part05.Controllers
 {
@@ -65,6 +66,43 @@ namespace GYMSystem_Part05.Controllers
             }
             else
                 TempData["SuccessMessage"] = "Member added successfully.";
+
+            return RedirectToAction(nameof(Index));
+        }
+
+        #endregion
+
+        #region Edit Member
+
+        [HttpGet]
+        public async Task<IActionResult> Edit(int id, CancellationToken ct = default)
+        {
+            var member = await _memberService.GetMemberToUpdateAsync(id, ct);
+
+            if (member is null)
+            {
+                TempData["ErrorMessage"] = $"Member with ID {id} not found.";
+                return RedirectToAction(nameof(Index));
+            }
+
+            return View(member);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Edit(int Id, EditMemberViewModel model, CancellationToken ct = default)
+        {
+            if (!ModelState.IsValid)
+                return View(model);
+
+            var isUpdated = await _memberService.UpdateMemberAsync(Id, model, ct);
+
+            if (!isUpdated)
+            {
+                ModelState.AddModelError(string.Empty, "Failed to update member.");
+                return View(model);
+            }
+            else
+                TempData["SuccessMessage"] = "Member updated successfully.";
 
             return RedirectToAction(nameof(Index));
         }
