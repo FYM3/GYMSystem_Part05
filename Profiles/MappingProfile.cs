@@ -18,6 +18,13 @@ namespace GYMSystem_Part05.Profiles
             CreateMap<Member, MemberViewModel>()
                 .ForMember(D => D.Gender, opt => opt.MapFrom(S => S.Gender.ToString()));
 
+            CreateMap<CreateMemberViewModel, Member>()
+                .ForMember(D => D.Address, opt => opt.MapFrom(S => new Entites.Address
+                {
+                    BuildingNumber = S.BuildingNumber,
+                    Street = S.Street,
+                    City = S.City
+                }));
         }
     }
 }

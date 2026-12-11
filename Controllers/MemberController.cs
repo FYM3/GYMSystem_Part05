@@ -1,4 +1,5 @@
 ﻿using GYMSystem_Part05.Services.Interfaces;
+using GYMSystem_Part05.ViewModels.Member;
 using Microsoft.AspNetCore.Mvc;
 
 namespace GYMSystem_Part05.Controllers
@@ -37,6 +38,35 @@ namespace GYMSystem_Part05.Controllers
             }
 
             return View(memberDetails);
+        }
+
+        #endregion
+
+        #region Add New Member
+
+        [HttpGet]
+        public IActionResult Create()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Create(CreateMemberViewModel model, CancellationToken ct = default)
+        {
+            if (!ModelState.IsValid)
+                return View(model);
+
+            var isAdded = await _memberService.AddMemberAsync(model, ct);
+
+            if (!isAdded)
+            {
+                ModelState.AddModelError(string.Empty, "Failed to add member.");
+                return View(model);
+            }
+            else
+                TempData["SuccessMessage"] = "Member added successfully.";
+
+            return RedirectToAction(nameof(Index));
         }
 
         #endregion

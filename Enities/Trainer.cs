@@ -4,7 +4,7 @@ namespace GYMSystem_Part05.Entites
 {
     public class Trainer : GymUser
     {
-        public Specailities Specailty { get; set; }
+        public Specialties Specailty { get; set; }
         public ICollection<Session> Sessions { get; set; } = default!;
     }
 }

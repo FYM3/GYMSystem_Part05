@@ -1,4 +1,5 @@
 ﻿using GYMSystem_Part05.Entites;
+using System.Linq.Expressions;
 
 namespace GYMSystem_Part05.Repositories.Interfaces
 {
@@ -8,5 +9,8 @@ namespace GYMSystem_Part05.Repositories.Interfaces
 
         Task<Member?> GetByIdAsync(int id, CancellationToken ct = default);
 
+        Task<int> AddAsync(Member member, CancellationToken ct = default);
+
+        Task<bool> CheckEmailPhoneAsyncAsync(Expression<Func<Member, bool>> exp, CancellationToken ct = default);
     }
 }

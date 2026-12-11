@@ -1,6 +1,6 @@
 ﻿namespace GYMSystem_Part05.Entites.Enums
 {
-    public enum Specailities
+    public enum Specialties
     {
         generalFitness = 1,
         Yoga = 2,

@@ -1,8 +1,10 @@
 ﻿using AutoMapper;
+using GYMSystem_Part05.Entites;
 using GYMSystem_Part05.Repositories.Interfaces;
 using GYMSystem_Part05.Services.Interfaces;
 using GYMSystem_Part05.ViewModels.Member;
 using Microsoft.AspNetCore.Mvc;
+using System.Linq.Expressions;
 using System.Net.WebSockets;
 
 namespace GYMSystem_Part05.Services.Classes
@@ -46,6 +48,16 @@ namespace GYMSystem_Part05.Services.Classes
             };
 
             return MemberVM;
+        }
+
+        public async Task<bool> AddMemberAsync(CreateMemberViewModel model, CancellationToken ct = default)
+        {
+            if (await _memberRepository.CheckEmailPhoneAsyncAsync(m => m.Email == model.Email && m.Phone == model.Phone, ct))
+                return false;
+
+            var member = _mapper.Map<Member>(model);
+
+            return await _memberRepository.AddAsync(member, ct) > 0;
         }
     }
 }
