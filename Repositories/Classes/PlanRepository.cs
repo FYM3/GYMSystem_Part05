@@ -1,0 +1,43 @@
+﻿using GYMSystem_Part05.Context;
+using GYMSystem_Part05.Entites;
+using GYMSystem_Part05.Repositories.Interfaces;
+using Microsoft.EntityFrameworkCore;
+
+namespace GYMSystem_Part05.Repositories.Classes
+{
+    public class PlanRepository : IPlanRepository
+    {
+        private readonly GymDBContext context;
+
+        public PlanRepository(GymDBContext dBContext)
+        {
+            this.context = dBContext;
+        }
+
+        public async Task<IEnumerable<Plan>> GetAllPlansAsync(CancellationToken ct = default)
+        {
+            return await context.Plans.AsNoTracking().ToListAsync(ct);
+        }
+
+        public async Task<Plan?> GetPlanByIdAsync(int Id, CancellationToken ct = default)
+        {
+            return await context.Plans.FindAsync([Id], cancellationToken: ct);
+        }
+
+        public async Task<int> UpdateAsync(CancellationToken ct = default)
+        {
+            try
+            {
+                return await context.SaveChangesAsync(ct);
+
+            }catch (Exception ex)
+            {
+                // Log the exception or handle it as needed
+                //throw new Exception("An error occurred while updating the database.", ex);
+                Console.WriteLine($"Error Message{ex.Message}");
+                return 0;
+            }
+
+        }
+    }
+}
