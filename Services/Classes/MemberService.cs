@@ -15,7 +15,6 @@ namespace GYMSystem_Part05.Services.Classes
         private readonly IMemberShipRepository memberShipRepository;
         private readonly IMapper _mapper;
 
-
         public MemberService(IMemberRepository memberRepository,IMemberShipRepository memberShipRepository, IMapper mapper)
         {
             this._memberRepository = memberRepository;

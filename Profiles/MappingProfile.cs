@@ -1,6 +1,8 @@
 ﻿using AutoMapper;
 using AutoMapper.Execution;
+using GYMSystem_Part05.Entites;
 using GYMSystem_Part05.ViewModels.Member;
+using GYMSystem_Part05.ViewModels.Trainers;
 using Member = GYMSystem_Part05.Entites.Member;
 
 
@@ -11,6 +13,7 @@ namespace GYMSystem_Part05.Profiles
         public MappingProfile()
         {
             MemberMapping();
+            TrainerMapping();
         }
 
         private void MemberMapping()
@@ -45,6 +48,14 @@ namespace GYMSystem_Part05.Profiles
 
                     dest.UpdatedAt = DateTime.Now;
                 });
+        }
+
+        private void TrainerMapping()
+        {
+            CreateMap<Trainer, TrainerViewModel>()
+                .ForMember(dest => dest.Gender, opt => opt.MapFrom(src => src.Gender.ToString()))
+                .ForMember(dest => dest.Address, opt => opt.MapFrom(src => src.Address == null
+                        ? string.Empty : $"{src.Address.BuildingNumber} - {src.Address.Street} - {src.Address.City}"));
         }
     }
 }
