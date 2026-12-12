@@ -56,6 +56,20 @@ namespace GYMSystem_Part05.Profiles
                 .ForMember(dest => dest.Gender, opt => opt.MapFrom(src => src.Gender.ToString()))
                 .ForMember(dest => dest.Address, opt => opt.MapFrom(src => src.Address == null
                         ? string.Empty : $"{src.Address.BuildingNumber} - {src.Address.Street} - {src.Address.City}"));
+
+            CreateMap<Trainer, TrainerDetailsViewModel>()
+                .IncludeBase<Trainer, TrainerViewModel>()
+                .ForMember(dest => dest.Specialties, opt => opt.MapFrom(src => src.Specailty.ToString()))
+                .ForMember(dest => dest.Address, opt => opt.MapFrom(src => src.Address == null
+                ? string.Empty : $"{src.Address.BuildingNumber} - {src.Address.Street} - {src.Address.City}"));
+
+            CreateMap<CreateTrainerViewModel, Trainer>()
+                .ForMember(dest => dest.Address, opt => opt.MapFrom(src => new Entites.Address
+                {
+                    BuildingNumber = src.BuildingNumber,
+                    Street = src.Street,
+                    City = src.City
+                }));
         }
     }
 }
