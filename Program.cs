@@ -1,4 +1,5 @@
 using GYMSystem_Part05.Context;
+using GYMSystem_Part05.Profiles;
 using GYMSystem_Part05.Repositories.Classes;
 using GYMSystem_Part05.Repositories.Interfaces;
 using GYMSystem_Part05.Services.Classes;
@@ -24,9 +25,16 @@ namespace GYMSystem_Part05
             builder.Services.AddScoped<IPlanRepository, PlanRepository>();
             builder.Services.AddScoped<IMemberShipRepository, MemberShipRepository>();
             builder.Services.AddScoped<IMemberRepository, MemberRepository>();
+            builder.Services.AddScoped<ITrainerRepository, TrainerRepository>();
 
             builder.Services.AddScoped<IPlanService, PlanService>();
             builder.Services.AddScoped<IMemberService, MemberService>();
+            builder.Services.AddScoped<ITrainerService, TrainerService>();
+
+            builder.Services.AddAutoMapper(D =>
+            {
+                D.AddProfile(new MappingProfile());
+            });
 
             var app = builder.Build();
 
