@@ -12,11 +12,14 @@ namespace GYMSystem_Part05.Services.Classes
     public class MemberService : IMemberService
     {
         private readonly IMemberRepository _memberRepository;
+        private readonly IMemberShipRepository memberShipRepository;
         private readonly IMapper _mapper;
 
-        public MemberService(IMemberRepository memberRepository, IMapper mapper)
+
+        public MemberService(IMemberRepository memberRepository,IMemberShipRepository memberShipRepository, IMapper mapper)
         {
             this._memberRepository = memberRepository;
+            this.memberShipRepository = memberShipRepository;
             this._mapper = mapper;
         }
 
@@ -65,7 +68,7 @@ namespace GYMSystem_Part05.Services.Classes
             var member = await _memberRepository.GetFirstOrDefault(exp => exp.Id == Id, ct);
 
             if (member == null)
-                return null;
+                return null!;
 
             var memberVM = _mapper.Map<EditMemberViewModel>(member);
 
@@ -87,6 +90,21 @@ namespace GYMSystem_Part05.Services.Classes
             _mapper.Map(model, member);
 
             return await _memberRepository.UpdateAsync(ct) > 0;
+        }
+
+        public async Task<bool> DeleteMemberAsync(int Id, CancellationToken ct = default)
+        {
+            var member = await _memberRepository.GetFirstOrDefault(exp => exp.Id == Id, ct);
+
+            if (member == null)
+                return false;
+
+            var Flag = await memberShipRepository.AnyAsync(exp => exp.MemberId == Id && exp.EndDate > DateTime.Now, ct);
+
+            if (Flag)
+                return false;
+
+            return await _memberRepository.DeleteAsync(member, ct) > 0;
         }
     }
 }

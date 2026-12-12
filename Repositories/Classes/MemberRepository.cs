@@ -59,5 +59,12 @@ namespace GYMSystem_Part05.Repositories.Classes
         {
             return await SaveAsync(ct);
         }
+
+        public async Task<int> DeleteAsync(Member member, CancellationToken ct = default)
+        {
+            gymDBContext.Members.Remove(member);
+
+            return await SaveAsync(ct);
+        }
     }
 }

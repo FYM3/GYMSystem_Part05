@@ -109,5 +109,37 @@ namespace GYMSystem_Part05.Controllers
 
         #endregion
 
+        #region Delete Member
+
+        [HttpGet]
+        public async Task<IActionResult> Delete(int id, CancellationToken ct = default)
+        {
+            var member = await _memberService.GetMemberDetailsAsync(id, ct);
+
+            if (member is null)
+            {
+                TempData["ErrorMessage"] = $"Member with ID {id} not found.";
+                return RedirectToAction(nameof(Index));
+            }
+
+            return View(member);
+        }
+
+        [HttpPost]
+        [ActionName("Delete")]
+        public async Task<IActionResult> DeleteMember(int id, CancellationToken ct = default)
+        {
+            var isDeleted = await _memberService.DeleteMemberAsync(id, ct);
+
+            if (!isDeleted)
+                TempData["ErrorMessage"] = $"Failed to delete member with ID {id}.";
+            else
+                TempData["SuccessMessage"] = "Member deleted successfully.";
+
+            return RedirectToAction(nameof(Index));
+        }
+
+        #endregion
+
     }
 }
