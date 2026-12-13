@@ -46,6 +46,6 @@ namespace GYMSystem_Part05.ViewModels.Trainers
         [Required(ErrorMessage = "Specialty is required")]
         [EnumDataType(typeof(Specialties), ErrorMessage = "Specialty is required")]
         [Display(Name = "Specialty")]
-        public Specialties Specialties { get; set; }
+        public Specialties Specailty { get; set; }
     }
 }

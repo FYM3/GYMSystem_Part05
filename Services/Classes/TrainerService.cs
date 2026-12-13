@@ -29,14 +29,14 @@ namespace GYMSystem_Part05.Services.Classes
             return TrainerVM;
         }
 
-        public async Task<TrainerDetailsViewModel?> GetTrainerDetailsAsync(int id, CancellationToken ct = default)
+        public async Task<TrainerViewModel?> GetTrainerDetailsAsync(int id, CancellationToken ct = default)
         {
             var trainer = await trainerRepository.GetByIdAsync(id, ct);
 
             if (trainer == null)
                 return null;
 
-            var trainerDetailsVM = _mapper.Map<TrainerDetailsViewModel>(trainer);
+            var trainerDetailsVM = _mapper.Map<TrainerViewModel>(trainer);
 
             return trainerDetailsVM;
         }
