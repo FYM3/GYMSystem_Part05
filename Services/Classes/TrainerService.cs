@@ -3,6 +3,7 @@ using GYMSystem_Part05.Entites;
 using GYMSystem_Part05.Repositories.Classes;
 using GYMSystem_Part05.Repositories.Interfaces;
 using GYMSystem_Part05.Services.Interfaces;
+using GYMSystem_Part05.ViewModels.Member;
 using GYMSystem_Part05.ViewModels.Trainers;
 
 namespace GYMSystem_Part05.Services.Classes
@@ -51,5 +52,33 @@ namespace GYMSystem_Part05.Services.Classes
             return await trainerRepository.AddAsync(trainer, ct) > 0;
         }
 
+        public async Task<TrainerToUpdateViewModel> GetTrainerToUpdateAsync(int Id, CancellationToken ct = default)
+        {
+            var trainer = await trainerRepository.GetFirstOrDefault(exp => exp.Id == Id, ct);
+
+            if (trainer == null)
+                return null!;
+
+            var trainerVM = _mapper.Map<TrainerToUpdateViewModel>(trainer);
+
+            return trainerVM;
+        }
+
+        public async Task<bool> UpdateTrainerAsync(int Id, TrainerToUpdateViewModel model, CancellationToken ct = default)
+        {
+            var trainer = await trainerRepository.GetFirstOrDefault(t => t.Id == Id, ct);
+
+            if (trainer == null)
+                return false;
+
+            var isEmailPhoneTaken = await trainerRepository.CheckEmailPhoneAsyncAsync(m => (m.Email == model.Email && m.Phone == model.Phone) && m.Id != Id, ct);
+
+            if (isEmailPhoneTaken)
+                return false;
+
+            _mapper.Map(model, trainer);
+
+            return await trainerRepository.UpdateAsync(ct) > 0;
+        }
     }
 }

@@ -73,5 +73,43 @@ namespace GYMSystem_Part05.Controllers
 
 
         #endregion
+
+        #region Edit Trainer
+
+        [HttpGet]
+        public async Task<IActionResult> Edit(int Id, CancellationToken ct = default)
+        {
+            var trainer = await trainerService.GetTrainerToUpdateAsync(Id, ct);
+
+            if (trainer is null)
+            {
+                TempData["ErrorMessage"] = $"Trainer with ID {Id} not found.";
+                return RedirectToAction("Index");
+            }
+
+            return View(trainer);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Edit(int Id, TrainerToUpdateViewModel model, CancellationToken ct = default)
+        {
+            if (!ModelState.IsValid)
+                return View(model);
+
+            var isUpdated = await trainerService.UpdateTrainerAsync(Id, model, ct);
+
+            if (!isUpdated)
+            {
+                ModelState.AddModelError(string.Empty, "Failed to update trainer.");
+                return View(model);
+            }
+            else
+                TempData["SuccessMessage"] = "Trainer updated successfully.";
+
+            return RedirectToAction(nameof(Index));
+        }
+
+
+        #endregion
     }
 }

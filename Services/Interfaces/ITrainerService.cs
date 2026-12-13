@@ -1,4 +1,5 @@
-﻿using GYMSystem_Part05.ViewModels.Trainers;
+﻿using GYMSystem_Part05.ViewModels.Member;
+using GYMSystem_Part05.ViewModels.Trainers;
 
 namespace GYMSystem_Part05.Services.Interfaces
 {
@@ -7,5 +8,7 @@ namespace GYMSystem_Part05.Services.Interfaces
         Task<IEnumerable<TrainerViewModel>> GetAllTrainersAsync(CancellationToken ct = default);
         Task<TrainerViewModel?> GetTrainerDetailsAsync(int id, CancellationToken ct = default);
         Task<bool> AddTrainerAsync(CreateTrainerViewModel model, CancellationToken ct = default);
+        Task<TrainerToUpdateViewModel> GetTrainerToUpdateAsync(int Id, CancellationToken ct = default);
+        Task<bool> UpdateTrainerAsync(int Id, TrainerToUpdateViewModel model, CancellationToken ct = default);
     }
 }

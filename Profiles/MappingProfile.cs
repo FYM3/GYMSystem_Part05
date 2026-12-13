@@ -68,6 +68,28 @@ namespace GYMSystem_Part05.Profiles
                     Street = src.Street,
                     City = src.City
                 }));
+
+            CreateMap<Trainer, TrainerToUpdateViewModel>()
+                .ForMember(dest => dest.Specialties, opt => opt.MapFrom(src => src.Specailty))
+                .ForMember(dest => dest.BuildingNumber, opt => opt.MapFrom(src => src.Address == null ? 0 : src.Address.BuildingNumber))
+                .ForMember(dest => dest.Street, opt => opt.MapFrom(src => src.Address == null ? string.Empty : src.Address.Street))
+                .ForMember(dest => dest.City, opt => opt.MapFrom(src => src.Address == null ? string.Empty : src.Address.City));
+
+            CreateMap<TrainerToUpdateViewModel, Trainer>()
+                .ForMember(dest => dest.Name, opt => opt.Ignore())
+                .ForMember(dest => dest.Specailty, opt => opt.MapFrom(src => src.Specialties))
+                .AfterMap((src, dest) =>
+                {
+                    dest.Address = new Entites.Address
+                    {
+                        BuildingNumber = src.BuildingNumber,
+                        Street = src.Street,
+                        City = src.City
+                    };
+
+                    dest.UpdatedAt = DateTime.Now;
+                });
+
         }
     }
 }
