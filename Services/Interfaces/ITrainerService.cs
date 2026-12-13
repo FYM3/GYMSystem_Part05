@@ -10,5 +10,6 @@ namespace GYMSystem_Part05.Services.Interfaces
         Task<bool> AddTrainerAsync(CreateTrainerViewModel model, CancellationToken ct = default);
         Task<TrainerToUpdateViewModel> GetTrainerToUpdateAsync(int Id, CancellationToken ct = default);
         Task<bool> UpdateTrainerAsync(int Id, TrainerToUpdateViewModel model, CancellationToken ct = default);
+        Task<bool> DeleteTrainerAsync(int Id, CancellationToken ct = default);
     }
 }

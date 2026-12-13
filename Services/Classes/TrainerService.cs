@@ -80,5 +80,20 @@ namespace GYMSystem_Part05.Services.Classes
 
             return await trainerRepository.UpdateAsync(ct) > 0;
         }
+
+        public async Task<bool> DeleteTrainerAsync(int Id, CancellationToken ct = default)
+        {
+            var trainer = await trainerRepository.GetFirstOrDefault(t => t.Id == Id, ct);
+
+            if (trainer == null)
+                return false;
+
+            var Flag = await memberShipRepository.AnyAsync(exp => exp.MemberId == Id && exp.EndDate > DateTime.Now, ct);
+
+            if (Flag)
+                return false;
+
+            return await trainerRepository.DeleteAsync(trainer, ct) > 0;
+        }
     }
 }

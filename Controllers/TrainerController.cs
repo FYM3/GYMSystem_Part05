@@ -109,6 +109,37 @@ namespace GYMSystem_Part05.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        #endregion
+
+        #region Delete Trainer
+
+        [HttpGet]
+        public async Task<IActionResult> Delete(int Id, CancellationToken ct = default)
+        {
+            var trainer = await trainerService.GetTrainerDetailsAsync(Id, ct);
+
+            if (trainer is null)
+            {
+                TempData["ErrorMessage"] = $"Trainer with ID {Id } not found.";
+                return RedirectToAction(nameof(Index));
+            }
+
+            return View(trainer);
+        }
+
+        [HttpPost]
+        [ActionName("Delete")]
+        public async Task<IActionResult> DeleteConfirmed(int Id, CancellationToken ct = default)
+        {
+            var isDeleted = await trainerService.DeleteTrainerAsync(Id, ct);
+
+            if (isDeleted)
+                TempData["SuccessMessage"] = "Trainer deleted successfully.";
+            else
+                TempData["ErrorMessage"] = "Failed to delete trainer.";
+
+            return RedirectToAction(nameof(Index));
+        }
 
         #endregion
     }

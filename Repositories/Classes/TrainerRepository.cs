@@ -50,6 +50,13 @@ namespace GYMSystem_Part05.Repositories.Classes
             return await SaveAsync(ct);
         }
 
+        public async Task<int> DeleteAsync(Trainer trainer, CancellationToken ct = default)
+        {
+            gymDBContext.Trainers.Remove(trainer);
+
+            return await SaveAsync(ct);
+        }
+
         public async Task<bool> CheckEmailPhoneAsyncAsync(Expression<Func<Trainer, bool>> exp, CancellationToken ct = default)
         {
             return await gymDBContext.Trainers.AnyAsync(exp, ct);
